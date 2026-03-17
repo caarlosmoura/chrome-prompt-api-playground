@@ -1,40 +1,64 @@
 # Chrome Prompt API Playground
 
-Aplicacao em React com Material UI para explorar a Prompt API do Chrome em ambiente local, ajustando `temperature`, `topK` e acompanhando o estado do modelo on-device.
+A polished React + Vite playground for testing Chrome's on-device Prompt API with real-time streaming output, generation controls, and model availability feedback.
 
-## Recursos
+## Overview
 
-- Interface em Material UI com layout responsivo.
-- Controles de `temperature` e `topK` sincronizados com os limites informados pela API.
-- Streaming da resposta em tempo real.
-- Monitoramento dos estados `available`, `downloadable`, `downloading` e `unavailable`.
-- Download progressivo do modelo exibido na interface quando o navegador expoe progresso.
-- Criacao da sessao a partir do `submit` do formulario, respeitando a exigencia de gesto do usuario.
+This project is a local UI for experimenting with the Chrome Prompt API in a more practical way than raw examples. It lets you submit prompts, tune generation settings, inspect model readiness, and watch responses stream into the interface as they are generated.
 
-## Stack
+## Features
+
+- Real-time streaming responses
+- Adjustable `temperature` and `topK` controls
+- Model availability and download status feedback
+- Prompt form designed around the user gesture requirement
+- Responsive UI built with React and Material UI
+- Local development setup with Vite
+
+## Tech Stack
 
 - React
 - Vite
 - Material UI
-- Prompt API do Chrome
+- Chrome Prompt API
 
-## Requisitos
+## Requirements
 
-- Google Chrome ou Chrome Canary com suporte aos recursos de IA on-device.
-- Flags da Prompt API habilitadas no navegador. Consulte a documentacao oficial para a lista atual:
-  https://developer.chrome.com/docs/ai/prompt-api
+- Google Chrome or Chrome Canary with support for on-device AI features
+- Prompt API-related flags enabled in Chrome
 
-## Como executar
+Official documentation:
+
+https://developer.chrome.com/docs/ai/prompt-api
+
+## Getting Started
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
+npm start
+```
+
+You can also run:
+
+```bash
 npm run dev
 ```
 
-Abra a URL exibida pelo Vite em `localhost`.
+Then open the local URL shown by Vite in your browser.
 
-## Observacoes
+## Notes
 
-- Se o status estiver como `downloadable`, o primeiro envio pode iniciar a preparacao do modelo local.
-- Se o status estiver como `downloading`, aguarde a conclusao e envie novamente.
-- O projeto depende de APIs experimentais do Chrome e pode mudar conforme a evolucao da documentacao oficial.
+- If the model status is `downloadable`, the first submission may trigger local model preparation.
+- If the model status is `downloading`, wait for completion and try again.
+- This project depends on experimental Chrome APIs, so behavior may change as the platform evolves.
+
+## License
+
+MIT
